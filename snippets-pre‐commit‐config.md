@@ -1,3 +1,4 @@
+```
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v3.2.0
@@ -20,3 +21,4 @@ repos:
         types: [python]
         args:
             - --rcfile=.pylintrc
+```
