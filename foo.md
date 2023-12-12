@@ -1,4 +1,3 @@
-```
 """
 Multi-ontology task heads, loss functions, and metrics.
 
@@ -58,7 +57,6 @@ def apply_ontology(
     return torch.tensor([inverse[int(curr)] for curr in labels])
 
 
-```
 class FocalEntropyWithSmoothing:
     """Cross-entropy with focal loss envelopes and label smoothing. """
     def __init__(
@@ -147,6 +145,10 @@ class OntologyHead(nn.Module):
             for parent, children in ontology.items():
                 adder[children, parent] = 1
             self.adders.append(adder)
+        
+        # sanity check
+        for outp in self(torch.rand(10, in_features)):
+            assert torch.allclose(outp.sum(dim=1), torch.tensor(1.))
 
     def forward(self, features: torch.Tensor) -> List[torch.Tensor]:
         """Compute class confidence scores and ontology confidence scores.
@@ -163,7 +165,7 @@ class OntologyHead(nn.Module):
             outputs.append(scores @ adder)
         return outputs
 
-    def compute_ontology_loss(
+    def compute_loss(
         self,
         outputs: List[torch.Tensor],
         labels: torch.Tensor,
@@ -197,4 +199,3 @@ class OntologyHead(nn.Module):
 
     def compute_ontology_metrics(self):
         pass
-```
